@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аня | Level 18</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@300;400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #e4e4e7; overflow-x: hidden; scroll-behavior: smooth; }
+        h1, h2, h3, .premium-font { font-family: 'Cormorant Garamond', serif; }
+        .mono-font { font-family: 'JetBrains Mono', monospace; }
+
+        .text-gold {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-dark {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        #eula-screen { transition: opacity 0.8s ease, visibility 0.8s; }
+        .hidden-eula { opacity: 0; visibility: hidden; }
+
+        .pie-chart {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: conic-gradient(
+                    #bf953f 0% 40%,
+                    #fcf6ba 40% 70%,
+                    #b38728 70% 90%,
+                    #fbf5b7 90% 100%
+            );
+            box-shadow: 0 0 40px rgba(191, 149, 63, 0.15);
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1px); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1px); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1px); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1px); }
+        }
+        .animate-shake { animation: shake 0.3s infinite; }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px; width: 24px;
+            border-radius: 50%;
+            background: #fcf6ba;
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 0 0 15px #fcf6ba;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 4px;
+            cursor: pointer;
+            background: #4a4a4a;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-600 selection:text-black">
+
+<div id="eula-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95 px-4 backdrop-blur-md">
+    <div class="glass-dark p-8 md:p-12 rounded-2xl max-w-lg w-full text-center border-t border-yellow-600/30">
+        <h2 class="text-4xl premium-font text-gold mb-4">Ліцензійна Угода</h2>
+        <p class="text-sm text-zinc-400 mb-6 text-left">
+            Натискаючи «Приймаю», Аня підтверджує оновлення своїх прав користувача:<br><br>
+            1. Віднині ти можеш легально купувати ігристе (але паспорт у тебе ще довго проситимуть).<br>
+            2. Твій голос тепер має повну юридичну силу на виборах (і при виборі нашої вечері).<br>
+            3. Законодавство офіційно дозволяє тобі вийти за мене заміж (пункт додано виключно в ознайомлювальних цілях, ніякого тиску 😉).
+        </p>
+        <button onclick="acceptEula()" class="w-full py-4 rounded-full bg-gradient-to-r from-yellow-700 to-yellow-500 text-black font-bold uppercase tracking-widest hover:shadow-[0_0_30px_rgba(234,179,8,0.3)] transition-all">
+            Я згодна з цим жахом
+        </button>
+    </div>
+</div>
+
+<main id="main-content" class="opacity-0 transition-opacity duration-1000">
+
+    <header class="min-h-screen flex flex-col justify-center items-center text-center p-5 relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-yellow-600/10 rounded-full blur-[120px] -z-10"></div>
+        <p class="uppercase tracking-[0.3em] text-xs text-yellow-600 mb-4 font-bold">Систему успішно оновлено</p>
+        <h1 class="text-7xl md:text-9xl font-bold text-gold mb-6 drop-shadow-2xl">Аня 18.0</h1>
+        <p class="text-lg md:text-xl text-zinc-400 max-w-2xl mb-12">
+            Ексклюзивний звіт корпорації вашого кохання. Лише правдиві дані, сухі факти та трохи нервових клітин.
+        </p>
+        <a href="#report" class="text-yellow-600/50 hover:text-yellow-500 transition animate-bounce">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </a>
+    </header>
+
+    <div id="report" class="max-w-7xl mx-auto px-5 md:px-10 space-y-32 py-20">
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+
+            <div class="flex justify-center">
+                <div class="bg-[#111] border border-zinc-800 p-8 rounded-sm w-full max-w-md shadow-2xl mono-font text-zinc-300 relative overflow-hidden">
+                    <div class="absolute bottom-0 left-0 right-0 h-2 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxwb2x5Z29uIGZpbGw9IiMwOTA5MGIiIHBvaW50cz0iMCw4IDQsMCA4LDgiLz48L3N2Zz4=')]"></div>
+
+                    <div class="text-center mb-8 border-b border-dashed border-zinc-700 pb-6">
+                        <h3 class="text-2xl text-white mb-2 tracking-widest">RECEIPT #18</h3>
+                        <p class="text-xs text-zinc-500">CLIENT: АНЯ</p>
+                    </div>
+
+                    <div class="space-y-4 text-sm tracking-wide mb-8">
+                        <div class="flex justify-between"><span>Походів в Кулиничі</span><span>150</span></div>
+                        <div class="flex justify-between"><span>МакДональдз (грн)</span><span>6 000.00</span></div>
+                        <div class="flex justify-between"><span>Час у Діскорді (роки)</span><span>~ 2.5</span></div>
+                        <div class="flex justify-between text-zinc-400"><span>Нервові клітини від сварок</span><span>150 000</span></div>
+                    </div>
+
+                    <div class="border-t border-dashed border-zinc-700 pt-6">
+                        <div class="flex justify-between text-xl font-bold text-white">
+                            <span>РАЗОМ:</span><span class="text-yellow-500">БЕЗЦІННО</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+                <h2 class="text-4xl text-gold mb-8">Аналітика навичок</h2>
+
+                <div>
+                    <div class="flex justify-between mb-2 text-sm text-zinc-300"><span class="font-bold">Вміння підйобувати</span><span class="text-yellow-500">100%</span></div>
+                    <div class="h-2 w-full bg-zinc-800 rounded-full overflow-hidden"><div class="h-full bg-yellow-600 w-full"></div></div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between mb-2 text-sm text-zinc-300"><span class="font-bold">Пунктуальність</span><span class="text-yellow-500">100%</span></div>
+                    <div class="h-2 w-full bg-zinc-800 rounded-full overflow-hidden"><div class="h-full bg-[#fcf6ba] w-full"></div></div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between mb-2 text-sm text-zinc-300"><span class="font-bold">Турбота</span><span class="text-zinc-500">100%</span></div>
+                    <div class="h-2 w-full bg-zinc-800 rounded-full overflow-hidden"><div class="h-full bg-zinc-500 w-[100%]"></div></div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between mb-2 text-sm text-zinc-300"><span class="font-bold">Кохання</span><span class="text-zinc-500">100%</span></div>
+                    <div class="h-2 w-full bg-zinc-800 rounded-full overflow-hidden"><div class="h-full bg-red-500 w-[100%]"></div></div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="glass-dark p-10 md:p-16 rounded-3xl relative">
+            <h2 class="text-4xl text-center text-gold mb-16">Офіційний розподіл запитів</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-16">
+                <div class="pie-chart shrink-0"></div>
+
+                <div class="space-y-6 text-lg">
+                    <div class="flex items-center gap-4"><div class="w-4 h-4 rounded-full bg-[#bf953f]"></div><span class="text-zinc-200"><strong class="text-white">40%</strong> — "Що будемо дивитись в дсі?"</span></div>
+                    <div class="flex items-center gap-4"><div class="w-4 h-4 rounded-full bg-[#fcf6ba]"></div><span class="text-zinc-200"><strong class="text-white">30%</strong> — "Дімка, підтримай мене"</span></div>
+                    <div class="flex items-center gap-4"><div class="w-4 h-4 rounded-full bg-[#b38728]"></div><span class="text-zinc-200"><strong class="text-white">20%</strong> — "Я тобі відос в тт скинула"</span></div>
+                    <div class="flex items-center gap-4"><div class="w-4 h-4 rounded-full bg-[#fbf5b7]"></div><span class="text-zinc-200"><strong class="text-white">10%</strong> — "Пішли до Сохацького у відос"</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="text-4xl text-center text-gold mb-12">Відгуки інвесторів</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-dark p-8 rounded-2xl">
+                    <div class="text-yellow-500 text-xl mb-4">★★★★★</div>
+                    <p class="text-zinc-300 italic mb-6">«Аня хороша дівчина, вона знає чого хоче в житті.»</p>
+                    <p class="text-sm font-bold text-white uppercase tracking-wider">— Мама</p>
+                </div>
+                <div class="glass-dark p-8 rounded-2xl">
+                    <div class="text-yellow-500 text-xl mb-4">★★★★★</div>
+                    <p class="text-zinc-300 italic mb-6">«Тепер розумію, чому ти за неї так тримаєшся.»</p>
+                    <p class="text-sm font-bold text-white uppercase tracking-wider">— Тато</p>
+                </div>
+                <div class="glass-dark p-8 rounded-2xl border-yellow-600/50 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-600 to-yellow-300"></div>
+                    <div class="text-yellow-500 text-xl mb-4">★★★★★★★★</div>
+                    <p class="text-zinc-100 font-medium italic mb-6">«Тебе важко перестати любити, скільки б часу не минуло.»</p>
+                    <p class="text-sm font-bold text-gold uppercase tracking-wider">— Дімка ❤️</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 text-center" id="love-section">
+            <h2 class="text-3xl text-zinc-200 mb-8 font-light">На скільки сильно я тебе кохаю?</h2>
+            <div class="max-w-xl mx-auto glass-dark p-10 rounded-3xl" id="slider-container">
+                <div class="text-6xl font-bold text-gold mb-8 mono-font" id="slider-value">0%</div>
+                <input type="range" min="0" max="100" value="0" id="love-slider">
+                <p id="love-error" class="hidden mt-6 text-red-500 font-bold tracking-widest text-sm uppercase">
+                    CRITICAL ERROR: Обсяг кохання перевищив ліміти сервера!
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="py-10 text-center border-t border-zinc-900 mt-10">
+        <p class="text-zinc-600 text-sm">З вісімнадцятиріччям, кохана! Зроблено з любов'ю.</p>
+    </footer>
+</main>
+
+<script>
+    function acceptEula() {
+        document.getElementById('eula-screen').classList.add('hidden-eula');
+        setTimeout(() => {
+            document.getElementById('main-content').classList.remove('opacity-0');
+        }, 500);
+    }
+
+    const slider = document.getElementById('love-slider');
+    const sliderValue = document.getElementById('slider-value');
+    const sliderContainer = document.getElementById('slider-container');
+    const errorMsg = document.getElementById('love-error');
+    let isBroken = false;
+
+    slider.addEventListener('input', (e) => {
+        if(isBroken) return;
+
+        let val = e.target.value;
+        sliderValue.innerText = val + '%';
+
+        if (val == 100) {
+            isBroken = true;
+            slider.disabled = true;
+            sliderContainer.classList.add('animate-shake');
+            errorMsg.classList.remove('hidden');
+
+            let count = 100;
+            setInterval(() => {
+                count += Math.floor(Math.random() * 99999);
+                sliderValue.innerText = count + '%';
+                sliderValue.style.color = '#ef4444';
+            }, 40);
+        }
+    });
+</script>
+</body>
+</html>
